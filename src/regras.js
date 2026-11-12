@@ -8,7 +8,7 @@ const PEDIDO_MINIMO = 3000;
 
 // Soma preço vezes quantidade, prato por prato
 function calcularSubtotal(precos, qtds) {
-let subtotal = 0;
+  let subtotal = 0;
 for (let i = 0; i < precos.length; i++) {
     subtotal += precos[i] * qtds[i];
 }
