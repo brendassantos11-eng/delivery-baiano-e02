@@ -64,3 +64,12 @@ function calcularTotal(pedido) {
     
     return subtotal - desconto + taxaEntrega;
 }
+module.exports = {
+calcularSubtotal,
+calcularTaxa,
+calcularDesconto,
+dentroDoHorario,
+motivoDaRecusa,
+calcularTotal,
+PEDIDO_MINIMO,
+};
