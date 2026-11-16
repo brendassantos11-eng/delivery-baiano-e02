@@ -1,11 +1,3 @@
-
-// src/calculo.js - o total de um pedido do delivery
-
-// Dinheiro sempre em centavos inteiros. R$ só na hora de mostrar.
-
-// Rodar na pasta do projeto:
-// node src/calculo.js
-
 const PRATOS = [
     "Acarajé",
     "Abará",
