@@ -1,46 +1,66 @@
+// src/regras.js - as regras do pedido da Dona Ju, em funções
+// Dinheiro sempre em centavos inteiros.
+// Nenhuma função daqui escreve na tela: recebe dados e devolve um resultado.
+
+// Preços do cardápio da equipe, em centavos, na mesma ordem do index.html
+const PRECOS = [1200, 1000, 4200, 3800, 1500, 600];
 const PEDIDO_MINIMO = 3000;
 
-const itens = [
-    { nome: "Acarajé", precoCentavos: 1200, quantidade: 2 },
-    { nome: "Cocada", precoCentavos: 600, quantidade: 1 }
-];
-const bairro = "Barra";
-const cupom = "PRIMEIRA10";
-
-let subtotal = 0;
-for (let i = 0; i < itens.length; i++) {
-  subtotal = subtotal + itens[i].precoCentavos * itens[i].quantidade;
+// Soma preço vezes quantidade, prato por prato
+function calcularSubtotal(precos, qtds) {
+    let subtotal = 0;
+    for (let i = 0; i < precos.length; i++) {
+        subtotal += precos[i] * qtds[i];
+    }
+    return subtotal;
 }
 
-let taxaEntrega = 0;
-if (bairro === "Rio Vermelho") {
-    taxaEntrega = 500;
-} else if (bairro === "Barra") {
-    taxaEntrega = 600;
-} else if (bairro === "Pituba") {
-    taxaEntrega = 700;
-} else if (bairro === "Itapuã") {
-    taxaEntrega = 900;
+// Taxa de entrega pelo bairro; 0 quer dizer que não entregamos lá
+function calcularTaxa(bairro) {
+    switch (bairro) {
+        case "Rio Vermelho":
+            return 500;
+        case "Barra":
+            return 600;
+        case "Pituba":
+            return 700;
+        case "Itapuã":
+            return 900;
+        default:
+            return 0;
+    }
 }
 
-let desconto = 0;
-if (cupom === "PRIMEIRA10") {
-  desconto = subtotal * 10 / 100;
+// Cupom PRIMEIRA10: 10% nos itens, só na primeira compra
+function calcularDesconto(subtotal, cupom, primeiraCompra) {
+const valeCupom = cupom === "PRIMEIRA10" && primeiraCompra;
+  return valeCupom ? Math.round((subtotal * 10) / 100) : 0;
 }
 
-const total = subtotal - desconto + taxaEntrega;
-
-let aceito = false;
-if (subtotal >= PEDIDO_MINIMO) {
-    aceito = true;
+// Pedidos das 11h às 22h; 22h em ponto já recusa
+function dentroDoHorario(hora) {
+return hora >= 11 && hora < 22;
 }
 
-console.log("Itens:    R$ " + (subtotal / 100).toFixed(2).replace(".", ","));
-console.log("Desconto: R$ " + (desconto / 100).toFixed(2).replace(".", ","));
-console.log("Taxa:     R$ " + (taxaEntrega / 100).toFixed(2).replace(".", ","));
-console.log("Total:    R$ " + (total / 100).toFixed(2).replace(".", ","));
-if (aceito) {
-    console.log("Pedido aceito");
-} else {
-    console.log("Pedido recusado: o mínimo é R$ 30,00 em itens");
+// Devolve o motivo da recusa, ou "" quando o pedido pode seguir
+function motivoDaRecusa(pedido) {
+    if (calcularTaxa(pedido.bairro) === 0) {
+        return `não entregamos em ${pedido.bairro}`;
+    }
+    if (!dentroDoHorario(pedido.hora)) {
+        return "pedidos só das 11h às 22h";
+    }
+    if (calcularSubtotal(PRECOS, pedido.qtds) < PEDIDO_MINIMO) {
+        return "abaixo do mínimo de R$ 30,00 em itens";
+    }
+    return "";
+}
+
+// Total: itens, menos o desconto, mais a taxa de entrega
+function calcularTotal(pedido) {
+    const subtotal = calcularSubtotal(PRECOS, pedido.qtds);
+    const desconto = calcularDesconto(subtotal, pedido.cupom, pedido.primeiraCompra);
+    const taxaEntrega = calcularTaxa(pedido.bairro);
+    
+    return subtotal - desconto + taxaEntrega;
 }
