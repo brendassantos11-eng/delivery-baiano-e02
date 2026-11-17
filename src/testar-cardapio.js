@@ -1,6 +1,5 @@
-const assert = require('assert');
-const cardapio = require('./dados/cardapio');
-
+import assert from "node:assert";
+import cardapio from "./cardapio.js";
 assert(Array.isArray(cardapio), 'cardapio deve ser um array');
 assert(cardapio.length > 0, 'cardapio não pode estar vazio');
 

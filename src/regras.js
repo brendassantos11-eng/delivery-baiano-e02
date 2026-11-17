@@ -66,12 +66,12 @@ function calcularTotal(pedido) {
 }
 
 // Exportação de todas as funções e do pedido mínimo (obrigatório para o Passo 8b)
-module.exports = {
-    calcularSubtotal,
-    calcularTaxa,
-    calcularDesconto,
-    dentroDoHorario,
-    motivoDaRecusa,
-    calcularTotal,
-    PEDIDO_MINIMO,
+export {
+calcularSubtotal,
+calcularTaxa,
+calcularDesconto,
+dentroDoHorario,
+motivoDaRecusa,
+calcularTotal,
+PEDIDO_MINIMO,
 };
