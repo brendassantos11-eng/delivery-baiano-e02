@@ -1,8 +1,10 @@
-class ItemPedido {
+import { ErroValidacao } from "../erros.js";
+
+export default class ItemPedido {
   constructor(produto, quantidade) {
-    if (!produto) throw new Error('Produto obrigatório');
+    if (!produto) throw new ErroValidacao("Produto obrigatório");
     if (!Number.isInteger(quantidade) || quantidade <= 0) {
-      throw new Error('Quantidade deve ser inteiro positivo');
+      throw new ErroValidacao("Quantidade deve ser inteiro positivo");
     }
 
     this.produto = produto;
@@ -14,5 +16,3 @@ class ItemPedido {
     return preco * this.quantidade;
   }
 }
-
-module.exports = ItemPedido;
