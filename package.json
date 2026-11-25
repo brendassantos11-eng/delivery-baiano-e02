@@ -4,14 +4,9 @@
   "description": "exemplo",
   "main": "src/demo-pedido.js",
   "scripts": {
-<<<<<<< HEAD
-    "start": "node src/demo-pedido.js",
-    "dev": "node --watch src/demo-pedido.js",
-    "test": "node src/testar-regras.js && node src/testar-cardapio.js"
-=======
     "test": "node --test",
-    "start": "node src/pedido-agora.js"
->>>>>>> 8337e56 (feat: mostra a data do pedido e usa a hora de agora (RQ04))
+    "start": "node src/pedido-agora.js",
+    "api": "node --watch src/server.js"
   },
   "repository": {
     "type": "git",
@@ -24,6 +19,7 @@
   },
   "homepage": "https://github.com/brendassantos11-eng/delivery-baiano-e02#readme",
   "dependencies": {
-    "dayjs": "^1.11.23"
+    "dayjs": "^1.11.23",
+    "express": "^5.3.0"
   }
 }
