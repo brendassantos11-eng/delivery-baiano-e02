@@ -11,3 +11,10 @@ constructor(mensagem) {
     this.name = "ErroNaoEncontrado";
 }
 }
+
+export class ErroNaoAutenticado extends Error {
+constructor(mensagem = "Usuário não autenticado") {
+    super(mensagem);
+    this.name = "ErroNaoAutenticado";
+}
+}
