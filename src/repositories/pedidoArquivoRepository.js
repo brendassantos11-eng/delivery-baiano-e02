@@ -38,6 +38,16 @@ export async function buscarPorId(id) {
   return pedidos.find((p) => p.id === Number(id)) || null;
 }
 
+export async function listarPorUsuario(usuarioId) {
+  const pedidos = await lerTodos();
+  return pedidos.filter((p) => p.usuarioId === usuarioId);
+}
+
+export async function listarPorStatus(statusPermitidos) {
+  const pedidos = await lerTodos();
+  return pedidos.filter((p) => statusPermitidos.includes(p.status));
+}
+
 export async function atualizarStatus(id, status) {
   const pedidos = await lerTodos();
   const pedido = pedidos.find((p) => p.id === Number(id));
