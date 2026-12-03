@@ -2,7 +2,7 @@
 import express from "express";
 import path from "node:path";
 import rotasProdutos from "./rotas/produtos.js";
-import { ErroValidacao, ErroNaoEncontrado } from "./erros.js";
+import { ErroValidacao, ErroNaoEncontrado, ErroSemPermissao } from "./erros.js";
 
 const app = express();
 
@@ -33,6 +33,9 @@ if (erro instanceof ErroValidacao) {
 }
 if (erro instanceof ErroNaoEncontrado) {
     return res.status(404).json({ erro: erro.message });
+}
+if (erro instanceof ErroSemPermissao) {
+    return res.status(403).json({ erro: erro.message });
 }
 if (erro.type === "entity.parse.failed") {
     return res.status(400).json({ erro: "o corpo não é um JSON válido" });
