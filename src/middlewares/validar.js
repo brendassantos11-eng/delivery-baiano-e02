@@ -32,12 +32,16 @@ export function validarCadastro(req, res, next) {
   if (typeof senha !== "string" || senha.length > 72) {
     throw new ErroValidacao("a senha precisa ser um texto de até 72 caracteres");
   }
+  if (corpo.aceitouPrivacidade !== true) {
+    throw new ErroValidacao("para criar a conta, aceite o aviso de privacidade");
+  }
 
   req.body = {
     nome,
     email,
     telefone: telefone || undefined,
-    senha,
+    senha: corpo.senha,
+    aceitouPrivacidade: true,
   };
   next();
 }
@@ -96,6 +100,3 @@ export function validarPedido(req, res, next) {
   };
   next();
 }
-```[cite: 14, 15]
-
-Depois de colares e guardares o commit (`feat: cria middleware de validação`) na branch **`feat/validacao`**, abre o ficheiro **`src/rotas/auth.js`** (certificando-te de que continuas na branch `feat/validacao`) e clica no ícone de **lápis** para editar[cite: 16, 28]. Se quiseres, podes colar aqui o conteúdo atual de `src/rotas/auth.js` e eu mostro-te exatamente como fica.
