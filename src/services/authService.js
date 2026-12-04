@@ -7,10 +7,11 @@ import { ErroValidacao, ErroNaoAutenticado } from "../erros.js";
 
 const CUSTO = 10;
 const PERFIS = ["cliente", "cozinha", "admin"];
+const VERSAO_AVISO = "2026-12-04"; // muda quando o texto do public/privacidade.html mudar
 
 // Cria a conta e a senha vira hash. Pelo site, o perfil é sempre cliente:
 // só o src/criar-usuario.js, no terminal, cria cozinha e admin
-export async function cadastrar({ nome, email, telefone, senha }, perfil = "cliente") {
+export async function cadastrar({ nome, email, telefone, senha, aceitouPrivacidade }, perfil = "cliente") {
   if (!PERFIS.includes(perfil)) {
     throw new ErroValidacao("perfil inválido");
   }
@@ -24,6 +25,11 @@ export async function cadastrar({ nome, email, telefone, senha }, perfil = "clie
   // 2. Gerar o hash da senha com salt
   const senhaHash = await bcrypt.hash(senha, CUSTO);
 
+  // A prova do consentimento: qual versão do aviso a pessoa aceitou, e quando
+  const consentimento = aceitouPrivacidade
+    ? { versao: VERSAO_AVISO, em: new Date().toISOString() }
+    : null;
+
   // 3. Salvar o usuário no repositório (nunca salvar a senha pura)
   const novoUsuario = await usuarioRepository.salvar({
     nome,
@@ -31,6 +37,7 @@ export async function cadastrar({ nome, email, telefone, senha }, perfil = "clie
     telefone,
     senhaHash,
     perfil,
+    consentimento,
   });
 
   // 4. Retornar os dados do usuário sem o hash da senha
@@ -39,6 +46,7 @@ export async function cadastrar({ nome, email, telefone, senha }, perfil = "clie
     nome: novoUsuario.nome,
     email: novoUsuario.email,
     perfil: novoUsuario.perfil,
+    consentimento: novoUsuario.consentimento,
   };
 }
 
