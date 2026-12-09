@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "nome": "Dona Ju",
+    "email": "ju@delivery.com",
+    "senhaHash": "$2b$10$LM0XfzFs6.jjwwO2nPnm1ObYgwmgiKxhCZ67nxM8LwMI7waitoB.u",
+    "perfil": "admin"
+  },
+  {
+    "id": 2,
+    "nome": "Cozinha",
+    "email": "cozinha@delivery.com",
+    "senhaHash": "$2b$10$LkbKmGjVLa8oJDv7qTOD5e4wRhHF779yzJj6tJp/f5IXC9JTgGlRC",
+    "perfil": "cozinha"
+  }
+]
