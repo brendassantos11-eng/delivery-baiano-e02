@@ -29,3 +29,26 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 ```
 
 Cole o resultado no `JWT_SEGREDO` do `.env`. Sem o `.env`, o servidor não liga e avisa o que falta.
+
+
+
+
+
+
+
+
+
+
+
+
+## Banco de dados (Supabase)
+
+A API utiliza PostgreSQL hospedado no Supabase (região South America — São Paulo, via Session pooler) para persistir os dados de **usuários** e **pedidos**. O cardápio permanece em `cardapio.csv` e os logs de auditoria em `data/auditoria.log`.
+
+### 1. Configurar variáveis de ambiente (`.env`)
+
+Crie um arquivo `.env` na raiz do projeto a partir do `.env.example` e preencha a string de conexão do **Session pooler** do Supabase (sem `?sslmode=require` no final):
+
+```env
+DATABASE_URL=postgresql://postgres.CODIGO_DO_PROJETO:SUA_SENHA@aws-0-sa-east-1.pooler.supabase.com:5432/postgres
+JWT_SEGREDO=seu_segredo_jwt
