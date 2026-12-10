@@ -5,6 +5,7 @@ import rotasAuth from "./rotas/auth.js";
 import rotasProdutos from "./rotas/produtos.js";
 import rotasPedidos from "./rotas/pedidos.js";
 import rotasRelatorios from "./rotas/relatorios.js";
+import { auditar } from "./middlewares/auditar.js";
 import {
   ErroValidacao,
   ErroNaoEncontrado,
@@ -25,6 +26,9 @@ app.use(express.json());
 
 // 3. As páginas da pasta public: http://localhost:3000/ abre o index.html
 app.use(express.static(path.join(import.meta.dirname, "..", "public")));
+
+// 1b. A auditoria: anota quem acessou conta, pedidos e relatórios
+app.use(auditar);
 
 // 4. As rotas
 app.use(rotasAuth);
