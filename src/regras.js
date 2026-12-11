@@ -10,7 +10,7 @@ const PEDIDO_MINIMO = 3000;
 function calcularSubtotal(precos, qtds) {
     let subtotal = 0;
     for (let i = 0; i < precos.length; i++) {
-        subtotal += precos[i] * qtds[i];
+    subtotal += precos[i] * qtds[i];
     }
     return subtotal;
 }
@@ -64,7 +64,9 @@ function calcularTotal(pedido) {
     
     return subtotal - desconto + taxaEntrega;
 }
-module.exports = {
+
+// Exportação de todas as funções e do pedido mínimo (obrigatório para o Passo 8b)
+export {
 calcularSubtotal,
 calcularTaxa,
 calcularDesconto,

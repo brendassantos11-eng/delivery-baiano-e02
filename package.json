@@ -1,20 +1,28 @@
 {
-  "name": "delivery-baiano-e20",
+  "name": "delivery-baiano-e02",
   "version": "1.0.0",
   "description": "exemplo",
-  "main": "index.js",
+  "main": "src/demo-pedido.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node treino.js"
+    "test": "node --test",
+    "start": "node src/pedido-agora.js",
+    "api": "node --watch src/server.js"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/RafaTheMonk/delivery-baiano-e20.git"
+    "url": "git+https://github.com/brendassantos11-eng/delivery-baiano-e02.git"
   },
   "keywords": [],
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
-    "url": "https://github.com/RafaTheMonk/delivery-baiano-e20/issues"
+    "url": "https://github.com/brendassantos11-eng/delivery-baiano-e02/issues"
   },
-  "homepage": "https://github.com/RafaTheMonk/delivery-baiano-e20#readme"
+  "homepage": "https://github.com/brendassantos11-eng/delivery-baiano-e02#readme",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dayjs": "^1.11.23",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.23.1"
+  }
 }
