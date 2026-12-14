@@ -1,99 +1,164 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Delivery dona Ju - Cardapio</title>
+    <title>Delivery Dona Ju - Cardápio</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header id="topo">
-        <h1>Delivery dona Ju</h1>
-        <p>Comida Baiana <strong>feita no dia</strong>, entregue na sua casa</p>
-        <nav>
-            <ul>
-                <li><a href="#cardapio">Cardápio</a></li>
-                <li><a href="#como-pedir">Como pedir</a></li>
-                <li><a href="pedido.html">Fazer pedido</a></li>
-                <li><a href="#">Acompanhar pedido</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main>
-        <section id="cardapio">
-            <h2>Cardápio</h2>
-<<<<<<< HEAD:index.html
-            <ul>
-                <h3>Acarajé</h3>
-=======
-            <h3>Acarajé</h3>
->>>>>>> origin/main:public/index.html
-            <p>Bolinho de feijão-fradinho frito no dendê, com vatapá, caruru e camarão.</p>
-            <p><strong>R$ 12,00</strong></p>
-        </li>
-        <li>
-            <h3>Moqueca de Peixe</h3>
-            <p>Postas de peixe fresco cozidas em molho de leite de coco, azeite de dendê, pimentões, tomate e coentro.</p>
-            <p><strong>R$ 48,00</strong></p>
-    </li>
-    <li>
-            <h3>Bobó de Camarão</h3>
-            <p>Camarões refogados em temperos verdes, envolvidos em um creme aveludado de mandioca com leite de coco e dendê.</p>
-            <p><strong>R$ 52,00</strong></p>
-    </li>
-    <li>
-        <h3>Vatapá Baiano</h3>
-        <p>Creme tradicional à base de pão, amendoim, castanha-de-caju, leite de coco e azeite de dendê, acompanhado de camarões secos.</p>
-        <p><strong>R$ 25,00</strong></p>
-        </li>
-    <li>
-        <h3>Caranguejada</h3>
-        <p>Caranguejos inteiros cozidos em caldo temperado com bastante coentro, tomate, cebola e leite de coco, acompanhados de farofa.</p>
-        <p><strong>R$ 35,00</strong></p>
-    </li>
-    <li>
-        <h3>Cocada Baiana</h3>
-        <p>Doce tradicional de coco ralado cozido com açúcar, disponível nas versões branca e queimada.</p>
-        <p><strong>R$ 8,00</strong></p>
-<<<<<<< HEAD:index.html
-                </li>
-            </ul>
-=======
-    </li>
->>>>>>> origin/main:public/index.html
-        </section>
-        <section id="como-pedir">
-            <h2>
-                <ol>
-                    <li>Escolha os pratos no cardápio</li>
-                    <li>Clique em <em>Fazer pedido</em> e preencha os seus dados.</li>
-                    <li>Pague na entrega, em dinheiro ou Pix.</li>
-                </ol>
-            </h2>
-        </section>
-        <section id="#">
-            <h2>
+        <div class="header-inner">
+            <h1>Delivery dona Ju</h1>
+            <p class="subtitulo">Comida Baiana <strong>feita no dia</strong>, entregue na sua casa</p>
 
-            </h2>
+            <div class="menu-balao-wrap">
+                <span class="menu-balao-rotulo">Menu</span>
+                <nav class="menu-balao" aria-label="Menu principal">
+                    <ul>
+                        <li><a href="#cardapio">Cardápio</a></li>
+                        <li><a href="#como-pedir">Como pedir</a></li>
+                        <li><a href="#precos">Preços</a></li>
+                        <li><a href="pedido.html" class="link-destaque">Fazer pedido</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="cardapio" class="bloco-secao">
+            <h2>Cardápio</h2>
+            <p class="descricao-secao">Pratos preparados no dia com ingredientes frescos e tempero baiano.</p>
+
+            <div class="cardapio-grid">
+                <article class="bloco-prato">
+                    <div>
+                        <div class="bloco-prato-topo">
+                            <h3>Acarajé</h3>
+                            
+                        </div>
+                    </div>
+                    <p>Bolinho de feijão-fradinho frito no dendê, com vatapá, caruru e camarão.</p>
+                </article>
+
+                <article class="bloco-prato">
+                    <div>
+                        <div class="bloco-prato-topo">
+                            <h3>Moqueca de Peixe</h3>
+                        
+                        </div>
+                    </div>
+                    <p>Postas de peixe fresco cozidas em molho de leite de coco, azeite de dendê, pimentões, tomate e coentro.</p>
+                </article>
+
+                <article class="bloco-prato">
+                    <div>
+                        <div class="bloco-prato-topo">
+                            <h3>Bobó de Camarão</h3>
+                        </div>
+                    </div>
+                    <p>Camarões refogados em temperos verdes, envolvidos em um creme aveludado de mandioca com leite de coco e dendê.</p>
+                </article>
+
+                <article class="bloco-prato">
+                    <div>
+                        <div class="bloco-prato-topo">
+                            <h3>Vatapá Baiano</h3>
+                        </div>
+                    </div>
+                    <p>Creme tradicional à base de pão, amendoim, castanha-de-caju, leite de coco e azeite de dendê, acompanhado de camarões secos.</p>
+                </article>
+
+                <article class="bloco-prato">
+                    <div>
+                        <div class="bloco-prato-topo">
+                            <h3>Caranguejada</h3>
+                        </div>
+                    </div>
+                    <p>Caranguejos inteiros cozidos em caldo temperado com bastante coentro, tomate, cebola e leite de coco, acompanhados de farofa.</p>
+                </article>
+
+                <article class="bloco-prato">
+                    <div>
+                        <div class="bloco-prato-topo">
+                            <h3>Cocada Baiana</h3>
+                        </div>
+                    </div>
+                    <p>Doce tradicional de coco ralado cozido com açúcar, disponível nas versões branca e queimada.</p>
+                </article>
+            </div>
         </section>
-        <section id="precos">
-        <h2>Preços</h2>
-        <table>
-        <caption>Preço de cada prato</caption>
-        <thead>
-            <tr>
-            <th scope="col">Prato</th>
-            <th scope="col">Preço</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr><td>Acarajé</td><td>R$ 12,00</td></tr>
-        </tbody>
-        </table>
-    </section>
+
+        <section id="como-pedir" class="bloco-secao">
+            <h2>Como pedir</h2>
+            <p class="descricao-secao">Passo a passo simples para receber seu pedido em casa.</p>
+
+            <ol class="passos-grid">
+                <li class="passo-bloco">
+                    <span class="passo-numero">1</span>
+                    <p>Escolha os pratos no cardápio.</p>
+                </li>
+                <li class="passo-bloco">
+                    <span class="passo-numero">2</span>
+                    <p>Clique em <strong>Fazer pedido</strong> e preencha os seus dados.</p>
+                </li>
+                <li class="passo-bloco">
+                    <span class="passo-numero">3</span>
+                    <p>Pague na entrega, em dinheiro ou Pix.</p>
+                </li>
+            </ol>
+        </section>
+
+        <section id="precos" class="bloco-secao">
+            <h2>Tabela de preços</h2>
+            <p class="descricao-secao">Consulta rápida dos valores por prato.</p>
+
+            <div class="tabela-box">
+                <table>
+                    <caption>Preço de cada prato</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Prato</th>
+                            <th scope="col">Preço</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Acarajé</td>
+                            <td>R$ 12,00</td>
+                        </tr>
+                        <tr>
+                            <td>Moqueca de Peixe</td>
+                            <td>R$ 48,00</td>
+                        </tr>
+                        <tr>
+                            <td>Bobó de Camarão</td>
+                            <td>R$ 52,00</td>
+                        </tr>
+                        <tr>
+                            <td>Vatapá Baiano</td>
+                            <td>R$ 25,00</td>
+                        </tr>
+                        <tr>
+                            <td>Caranguejada</td>
+                            <td>R$ 35,00</td>
+                        </tr>
+                        <tr>
+                            <td>Cocada Baiana</td>
+                            <td>R$ 8,00</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
     </main>
+
     <footer>
-        <p>Pedidos das 11h ás 22h. Entregamos no Rio Vermelho, na Barra, na Pituba e em Itapuã.</p>
-        <p><a href="#topo">Voltar ao topo</a></p>
+        <div class="footer-inner">
+            <p><strong>Atendimento:</strong> das 11h às 22h · <strong>Bairros:</strong> Rio Vermelho, Barra, Pituba e Itapuã.</p>
+            <a href="#topo" class="voltar-topo">Voltar ao topo</a>
+        </div>
     </footer>
 </body>
 </html>

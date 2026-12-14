@@ -1,0 +1,334 @@
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: #f2f8ff;
+  color: #15324e;
+  line-height: 1.55;
+}
+
+/* Cabeçalho */
+header {
+  background: linear-gradient(180deg, #ffffff 0%, #e9f4ff 100%);
+  border-bottom: 2px solid #cbe3fb;
+}
+
+.header-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 26px 20px 22px;
+}
+
+header h1 {
+  margin: 0 0 6px;
+  font-size: 2.05rem;
+  color: #094c8c;
+}
+
+.subtitulo {
+  margin: 0;
+  color: #366594;
+  font-size: 1rem;
+}
+
+/* Balãozinho do menu */
+.menu-balao-wrap {
+  margin-top: 20px;
+  display: inline-block;
+  position: relative;
+}
+
+.menu-balao-rotulo {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #1c6ec0;
+  margin-bottom: 6px;
+}
+
+.menu-balao {
+  position: relative;
+  background-color: #ffffff;
+  border: 1.5px solid #9ecaf5;
+  border-radius: 18px;
+  padding: 10px 14px;
+  box-shadow: 0 6px 18px rgba(13, 82, 148, 0.09);
+}
+
+/* Pontinha superior do balão */
+.menu-balao::before {
+  content: "";
+  position: absolute;
+  top: -8px;
+  left: 24px;
+  width: 14px;
+  height: 14px;
+  background-color: #ffffff;
+  border-left: 1.5px solid #9ecaf5;
+  border-top: 1.5px solid #9ecaf5;
+  transform: rotate(45deg);
+}
+
+.menu-balao ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+}
+
+.menu-balao a {
+  display: inline-block;
+  text-decoration: none;
+  background-color: #eaf4fe;
+  color: #094c8c;
+  border: 1px solid #c5e1fc;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.menu-balao a:hover {
+  background-color: #1e78d4;
+  border-color: #1e78d4;
+  color: #ffffff;
+}
+
+.menu-balao a.link-destaque {
+  background-color: #1e78d4;
+  border-color: #1e78d4;
+  color: #ffffff;
+}
+
+.menu-balao a.link-destaque:hover {
+  background-color: #0f5ca8;
+  border-color: #0f5ca8;
+}
+
+/* Conteúdo principal */
+.container {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 28px 20px 36px;
+}
+
+.bloco-secao {
+  background-color: #ffffff;
+  border: 1px solid #d5e9fc;
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 14px rgba(13, 82, 148, 0.04);
+}
+
+.bloco-secao h2 {
+  margin: 0 0 6px;
+  font-size: 1.4rem;
+  color: #094c8c;
+}
+
+.descricao-secao {
+  margin: 0 0 18px;
+  color: #48739e;
+  font-size: 0.95rem;
+}
+
+/* Cardápio em blocos */
+.cardapio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.bloco-prato {
+  background-color: #f7fbff;
+  border: 1px solid #cfe5fb;
+  border-top: 4px solid #2b82d9;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.bloco-prato:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(21, 94, 166, 0.08);
+}
+
+.bloco-prato-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.bloco-prato h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #094c8c;
+}
+
+.preco-tag {
+  flex-shrink: 0;
+  background-color: #dbeeff;
+  color: #084785;
+  border: 1px solid #b3d8fc;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.bloco-prato p {
+  margin: 0;
+  color: #31567a;
+  font-size: 0.93rem;
+}
+
+/* Como pedir em blocos */
+.passos-grid {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.passo-bloco {
+  background-color: #f7fbff;
+  border: 1px solid #d5e9fc;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.passo-numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: #1e78d4;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.passo-bloco p {
+  margin: 0;
+  color: #23476b;
+  font-size: 0.94rem;
+}
+
+/* Tabela de preços */
+.tabela-box {
+  border: 1px solid #d5e9fc;
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+caption {
+  caption-side: top;
+  text-align: left;
+  padding: 12px 16px 8px;
+  font-size: 0.88rem;
+  color: #4a739c;
+  background-color: #f9fcff;
+  border-bottom: 1px solid #e2effc;
+}
+
+th,
+td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #e6f1fc;
+}
+
+th {
+  background-color: #e6f2fe;
+  color: #094c8c;
+  font-weight: 700;
+}
+
+td:last-child,
+th:last-child {
+  text-align: right;
+  font-weight: 600;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #fafdff;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+tbody tr:hover {
+  background-color: #eef6ff;
+}
+
+/* Rodapé */
+footer {
+  background-color: #ffffff;
+  border-top: 2px solid #cbe3fb;
+}
+
+.footer-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 22px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #366594;
+  font-size: 0.92rem;
+}
+
+.footer-inner p {
+  margin: 0;
+}
+
+.voltar-topo {
+  display: inline-block;
+  text-decoration: none;
+  background-color: #eaf4fe;
+  color: #094c8c;
+  border: 1px solid #c5e1fc;
+  padding: 7px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+.voltar-topo:hover {
+  background-color: #1e78d4;
+  border-color: #1e78d4;
+  color: #ffffff;
+}
