@@ -18,3 +18,10 @@ constructor(mensagem = "Usuário não autenticado") {
     this.name = "ErroNaoAutenticado";
 }
 }
+// Provou quem é, mas o perfil não pode (403)
+export class ErroSemPermissao extends Error {
+  constructor(mensagem) {
+    super(mensagem);
+    this.name = "ErroSemPermissao";
+  }
+}
