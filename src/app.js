@@ -5,6 +5,7 @@ import rotasAuth from "./rotas/auth.js";
 import rotasProdutos from "./rotas/produtos.js";
 import rotasPedidos from "./rotas/pedidos.js";
 import rotasRelatorios from "./rotas/relatorios.js";
+import rotasSaude from "./rotas/saude.js";
 import { auditar } from "./middlewares/auditar.js";
 import {
   ErroValidacao,
@@ -31,6 +32,7 @@ app.use(express.static(path.join(import.meta.dirname, "..", "public")));
 app.use(auditar);
 
 // 4. As rotas
+app.use("/saude", rotasSaude);
 app.use(rotasAuth);
 app.use(rotasProdutos);
 app.use(rotasPedidos);
