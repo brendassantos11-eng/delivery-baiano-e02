@@ -1,8 +1,8 @@
 // src/services/authService.js - cadastro, login, busca e exclusão de conta com auditoria
-import bcrypt from "bcryptjs";
+import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { SEGREDO_JWT, VALIDADE_TOKEN } from "../config/auth.js";
-import * as usuarioRepository from "../repositories/usuarioArquivoRepository.js";
+import * as usuarioRepository from "../repositories/usuarioPgRepository.js";
 import { registrarAuditoria } from "../utils/auditoria.js";
 import { ErroValidacao, ErroNaoAutenticado, ErroNaoEncontrado } from "../erros.js";
 
@@ -11,113 +11,110 @@ const PERFIS = ["cliente", "cozinha", "admin"];
 const VERSAO_AVISO = "2026-12-04"; // muda quando o texto do public/privacidade.html mudar
 
 export async function cadastrar({ nome, email, telefone, senha, aceitouPrivacidade }, perfil = "cliente") {
-  if (!PERFIS.includes(perfil)) {
-    throw new ErroValidacao("perfil inválido");
-  }
+if (!PERFIS.includes(perfil)) {
+throw new ErroValidacao("perfil inválido");
+}
 
-  const usuarioExistente = await usuarioRepository.buscarPorEmail(email);
-  if (usuarioExistente) {
-    throw new ErroValidacao("E-mail já cadastrado.");
-  }
+const usuarioExistente = await usuarioRepository.buscarPorEmail(email);
+if (usuarioExistente) {
+throw new ErroValidacao("E-mail já cadastrado.");
+}
 
-  const senhaHash = await bcrypt.hash(senha, CUSTO);
+const senhaHash = await bcrypt.hash(senha, CUSTO);
 
-  const consentimento = aceitouPrivacidade
-    ? { versao: VERSAO_AVISO, em: new Date().toISOString() }
-    : null;
+const consentimento = aceitouPrivacidade
+? { versao: VERSAO_AVISO, em: new Date().toISOString() }
+: null;
 
-  const novoUsuario = await usuarioRepository.salvar({
-    nome,
-    email,
-    telefone,
-    senhaHash,
-    perfil,
-    consentimento,
-  });
+const novoUsuario = await usuarioRepository.salvar({
+nome,
+email,
+telefone,
+senhaHash,
+perfil,
+consentimento,
+});
 
-  await registrarAuditoria({
-    acao: "USUARIO_CADASTRADO",
-    usuarioId: novoUsuario.id,
-    email: novoUsuario.email,
-  });
+await registrarAuditoria({
+acao: "USUARIO_CADASTRADO",
+usuarioId: novoUsuario.id,
+email: novoUsuario.email,
+});
 
-  return {
-    id: novoUsuario.id,
-    nome: novoUsuario.nome,
-    email: novoUsuario.email,
-    perfil: novoUsuario.perfil,
-    consentimento: novoUsuario.consentimento,
-  };
+return {
+id: novoUsuario.id,
+nome: novoUsuario.nome,
+email: novoUsuario.email,
+perfil: novoUsuario.perfil,
+};
 }
 
 export async function entrar({ email, senha }) {
-  const usuario = await usuarioRepository.buscarPorEmail(email);
-  if (!usuario) {
-    await registrarAuditoria({ acao: "LOGIN_FALHOU", email, detalhes: "email_nao_encontrado" });
-    throw new ErroNaoAutenticado("E-mail ou senha inválidos.");
-  }
+if (!email || !senha) {
+throw new ErroValidacao("informe e-mail e senha");
+}
 
-  const senhaValida = await bcrypt.compare(senha, usuario.senhaHash);
-  if (!senhaValida) {
-    await registrarAuditoria({
-      acao: "LOGIN_FALHOU",
-      usuarioId: usuario.id,
-      email,
-      detalhes: "senha_incorreta",
-    });
-    throw new ErroNaoAutenticado("E-mail ou senha inválidos.");
-  }
+const usuario = await usuarioRepository.buscarPorEmail(email);
+if (!usuario) {
+throw new ErroNaoAutenticado("e-mail ou senha inválidos");
+}
 
-  const perfil = usuario.perfil ?? "cliente";
+const senhaConfere = await bcrypt.compare(senha, usuario.senhaHash);
+if (!senhaConfere) {
+throw new ErroNaoAutenticado("e-mail ou senha inválidos");
+}
 
-  const token = jwt.sign(
-    { id: usuario.id, email: usuario.email, perfil },
-    SEGREDO_JWT,
-    { expiresIn: VALIDADE_TOKEN }
-  );
+const token = jwt.sign(
+{ id: usuario.id, perfil: usuario.perfil, email: usuario.email },
+SEGREDO_JWT,
+{ expiresIn: VALIDADE_TOKEN }
+);
 
-  await registrarAuditoria({
-    acao: "LOGIN_SUCESSO",
-    usuarioId: usuario.id,
-    email: usuario.email,
-  });
+await registrarAuditoria({
+acao: "LOGIN_SUCESSO",
+usuarioId: usuario.id,
+email: usuario.email,
+});
 
-  return {
-    token,
-    usuario: {
-      id: usuario.id,
-      nome: usuario.nome,
-      email: usuario.email,
-      perfil,
-    },
-  };
+return {
+token,
+usuario: {
+id: usuario.id,
+nome: usuario.nome,
+email: usuario.email,
+perfil: usuario.perfil,
+},
+};
 }
 
 export async function buscarUsuario(id) {
-  const usuario = await usuarioRepository.buscarPorId(id);
-  if (!usuario) {
-    throw new ErroNaoAutenticado("Usuário não encontrado.");
-  }
+const usuario = await usuarioRepository.buscarPorId(id);
+if (!usuario) {
+throw new ErroNaoEncontrado("usuário não encontrado");
+}
 
-  return {
-    id: usuario.id,
-    nome: usuario.nome,
-    email: usuario.email,
-    perfil: usuario.perfil ?? "cliente",
-  };
+return {
+id: usuario.id,
+nome: usuario.nome,
+email: usuario.email,
+telefone: usuario.telefone,
+perfil: usuario.perfil,
+consentimento: usuario.consentimento,
+criadoEm: usuario.criadoEm,
+};
 }
 
 export async function excluirConta(id) {
-  const usuario = await usuarioRepository.buscarPorId(id);
-  if (!usuario) {
-    throw new ErroNaoEncontrado("Usuário não encontrado.");
-  }
+const usuario = await usuarioRepository.buscarPorId(id);
+if (!usuario) {
+throw new ErroNaoEncontrado("usuário não encontrado");
+}
 
-  await usuarioRepository.excluirPorId(id);
+await usuarioRepository.excluir(id);
 
-  await registrarAuditoria({
-    acao: "CONTA_EXCLUIDA",
-    usuarioId: usuario.id,
-    email: usuario.email,
-  });
+await registrarAuditoria({
+acao: "CONTA_EXCLUIDA",
+usuarioId: id,
+email: usuario.email,
+});
 }

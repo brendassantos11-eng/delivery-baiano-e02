@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Delivery Ju - Fazer Pedido</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header>
@@ -15,9 +16,24 @@
         </nav>
     </header>
     <main>
-        <form action="/pedidos" method="post">
+    <section id="box-auth" style="margin-bottom:16px;padding:12px;border:1px solid #ccc;">
+      <h2>Conta / Login</h2>
+      <p id="status-auth">Status: não logado</p>
+      <input type="text" id="auth-nome" placeholder="Nome (só para cadastro)">
+      <input type="email" id="auth-email" placeholder="E-mail" required>
+      <input type="password" id="auth-senha" placeholder="Senha" required>
+      <button type="button" id="btn-login">Entrar</button>
+      <label style="display:inline-flex;align-items:center;gap:6px;margin:0 8px;">
+      <input type="checkbox" id="auth-privacidade">
+      <span>Aceito o <a href="privacidade.html" target="_blank">aviso de privacidade</a></span>
+    </label>
+    <button type="button" id="btn-cadastro">Cadastrar</button>
+      <button type="button" id="btn-sair">Sair</button>
+    </section>
+  
+        <form id="form-pedido" action="/pedidos" method="post">
             <fieldset>
-                <legend>Seu dados</legend>
+                <legend>Seus dados</legend>
                 <p>
                     <label for="nome">Nome</label>
                     <input type="text" id="nome" name="nome" required>
@@ -47,47 +63,34 @@
             <fieldset>
                 <legend>Itens</legend>
                 <p>
-                <p>
                     <label for="qtd-acaraje">Acarajé (R$ 12,00)</label>
-
                     <input type="number" id="qtd-acaraje" name="itens[acaraje]" min="0" max="20" value="0">
                 </p>
-
                 <p>
                     <label for="qtd-moqueca">Moqueca de Peixe (R$ 48,00)</label>
-
                     <input type="number" id="qtd-moqueca" name="itens[moqueca]" min="0" max="20" value="0">
                 </p>
-
                 <p>
                     <label for="qtd-bobo">Bobó de Camarão (R$ 52,00)</label>
-
                     <input type="number" id="qtd-bobo" name="itens[bobo]" min="0" max="20" value="0">
                 </p>
-
                 <p>
                     <label for="qtd-vatapa">Vatapá Baiano (R$ 25,00)</label>
-
                     <input type="number" id="qtd-vatapa" name="itens[vatapa]" min="0" max="20" value="0">
                 </p>
-
-                <p>´
+                <p>
                     <label for="qtd-caranguejada">Caranguejada (R$ 35,00)</label>
-
                     <input type="number" id="qtd-caranguejada" name="itens[caranguejada]" min="0" max="20" value="0">
                 </p>
-
                 <p>
                     <label for="qtd-cocada">Cocada Baiana (R$ 8,00)</label>
-
                     <input type="number" id="qtd-cocada" name="itens[cocada]" min="0" max="20" value="0">
                 </p>
-
             </fieldset>
             <fieldset>
                 <legend>Pagamento</legend>
                 <p>
-                    <label for="">Forma de pagamento (na entrega)</label>
+                    <label for="pagamento">Forma de pagamento (na entrega)</label>
                     <select name="forma_pagamento" id="pagamento" required>
                         <option value="">Escolha</option>
                         <option value="dinheiro">Dinheiro</option>
@@ -103,5 +106,310 @@
         </form>
     </main>
     <footer></footer>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const API_URL = "http://localhost:3000";
+      const form = document.getElementById("form-pedido");
+      if (!form) return;
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const dados = new FormData(form);
+        const itens = {
+          acaraje: Number(dados.get("itens[acaraje]") || 0),
+          moqueca: Number(dados.get("itens[moqueca]") || 0),
+          bobo: Number(dados.get("itens[bobo]") || 0),
+          vatapa: Number(dados.get("itens[vatapa]") || 0),
+          caranguejada: Number(dados.get("itens[caranguejada]") || 0),
+          cocada: Number(dados.get("itens[cocada]") || 0),
+        };
+
+        const payload = {
+          nome: dados.get("nome"),
+          telefone: dados.get("telefone"),
+          bairro: dados.get("bairro"),
+          endereco: dados.get("endereco"),
+          itens,
+          forma_pagamento: dados.get("forma_pagamento"),
+          cupom: dados.get("cupom") || null,
+        };
+
+        const token = localStorage.getItem("token");
+
+        try {
+          const res = await fetch(`${API_URL}/pedidos`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              ...(token ? { Authorization: `Bearer ${token}` } : {}),
+            },
+            body: JSON.stringify(payload),
+          });
+
+          const resultado = await res.json().catch(() => ({}));
+          alert(res.ok ? "Pedido enviado com sucesso!" : (resultado.erro || "Erro ao enviar pedido."));
+
+          if (res.ok) {
+            form.reset();
+          }
+        } catch (err) {
+          alert("Não foi possível conectar ao servidor do backend.");
+        }
+      });
+    });
+    </script>
+
+    <script>
+      (function () {
+        const API = "http://localhost:3000";
+        const statusEl = document.getElementById("status-auth");
+        const nomeEl = document.getElementById("auth-nome");
+        const emailEl = document.getElementById("auth-email");
+        const senhaEl = document.getElementById("auth-senha");
+        const privEl = document.getElementById("auth-privacidade");
+        function atualizarStatus() {
+          statusEl.textContent = localStorage.getItem("token") ? "Status: logado" : "Status: não logado";
+        }
+        atualizarStatus();
+        async function reqAuth(rota, body) {
+          const r = await fetch(API + rota, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(body),
+          });
+          const d = await r.json().catch(() => ({}));
+          if (!r.ok) return alert(d.erro || d.message || "Falha na autenticação");
+          const tk = d.token || d.accessToken || (d.data && d.data.token);
+          if (tk) localStorage.setItem("token", tk);
+          atualizarStatus();
+          alert("Sucesso!");
+        }
+        document.getElementById("btn-login").onclick = () =>
+          reqAuth("/auth/login", { email: emailEl.value, senha: senhaEl.value });
+        document.getElementById("btn-cadastro").onclick = () =>
+          reqAuth("/auth/cadastro", {
+      nome: nomeEl.value || "Cliente",
+      email: emailEl.value,
+      senha: senhaEl.value,
+      consentimento: privEl.checked,
+      aceitePrivacidade: privEl.checked,
+      aceitouPrivacidade: privEl.checked,
+      privacidade: privEl.checked
+    });
+        document.getElementById("btn-sair").onclick = () => {
+          localStorage.removeItem("token");
+          atualizarStatus();
+        };
+      })();
+    </script>
+  
+<script>
+(function () {
+  function initCadastro() {
+    const btnCad = document.getElementById("btn-cadastro");
+    const chk = document.getElementById("auth-privacidade");
+    const emailEl = document.getElementById("auth-email");
+    const senhaEl = document.getElementById("auth-senha");
+    const nomeEl = document.getElementById("auth-nome");
+    const statusEl = document.getElementById("status-auth");
+    if (!btnCad || btnCad.dataset.cadReady) return;
+    btnCad.dataset.cadReady = "1";
+    btnCad.addEventListener("click", async (ev) => {
+      ev.preventDefault();
+      ev.stopImmediatePropagation();
+      if (chk && !chk.checked) {
+        return alert("Marque a caixa para aceitar o aviso de privacidade antes de cadastrar.");
+      }
+      const payload = {
+        nome: (nomeEl && nomeEl.value.trim()) || "Cliente",
+        email: emailEl ? emailEl.value.trim() : "",
+        senha: senhaEl ? senhaEl.value : "",
+        consentimento: true,
+        aceitePrivacidade: true,
+        aceitouPrivacidade: true,
+        privacidade: true
+      };
+      try {
+        const r = await fetch("http://localhost:3000/auth/cadastro", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) return alert(d.erro || d.message || "Falha ao cadastrar");
+        const tk = d.token || d.accessToken || (d.data && d.data.token);
+        if (tk) localStorage.setItem("token", tk);
+        if (statusEl && tk) statusEl.textContent = "Status: logado";
+        alert("Cadastro concluído!");
+      } catch (_) {
+        alert("Erro ao conectar ao servidor.");
+      }
+    }, true);
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initCadastro);
+  } else {
+    initCadastro();
+  }
+})();
+</script>
+
+<script id="fix-pedido-itens">
+(function () {
+  function norm(txt) {
+    return (txt || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[̀-ͯ]/g, "")
+      .replace(/(r$.*?)/g, "")
+      .replace(/[^a-z0-9 ]+/g, " ")
+      .trim();
+  }
+
+  function candidatosComida(label) {
+    const l = norm(label);
+    const mapa = [
+      ["acaraje", ["acaraje", "acaraje-baiano", "1"]],
+      ["moqueca", ["moqueca", "moqueca-de-peixe", "2"]],
+      ["bobo", ["bobo", "bobo-de-camarao", "3"]],
+      ["vatapa", ["vatapa", "vatapa-baiano", "4"]],
+      ["caranguejada", ["caranguejada", "5"]],
+      ["cocada", ["cocada", "cocada-baiana", "6"]]
+    ];
+    for (const [chave, ids] of mapa) {
+      if (l.includes(chave)) return ids;
+    }
+    const slug = l.replace(/s+/g, "-") || "item";
+    return [slug, l.split(/s+/)[0] || slug];
+  }
+
+  function coletarItens() {
+    const inputs = Array.from(document.querySelectorAll("input[type=number]"));
+    return inputs
+      .map((el) => {
+        const quantidade = Number(el.value || 0);
+        const pai = el.closest("label, div, p, li, tr") || el.parentElement;
+        const clone = pai ? pai.cloneNode(true) : null;
+        if (clone) clone.querySelectorAll("input, button, select, textarea").forEach((n) => n.remove());
+        const label = (clone?.textContent || el.dataset.nome || el.name || el.id || "").trim();
+        const ids = candidatosComida(label);
+        const idPrincipal = el.dataset.id || el.dataset.produtoId || el.name || el.id || ids[0];
+        return {
+          id: idPrincipal,
+          produtoId: idPrincipal,
+          pratoId: idPrincipal,
+          slug: ids[0],
+          aliases: ids,
+          nome: label,
+          quantidade,
+          qtd: quantidade
+        };
+      })
+      .filter((i) => i.quantidade > 0);
+  }
+
+  function bairroValido(raw) {
+    const limpo = norm(String(raw || "").replace(/(taxa[^)]*)/i, ""));
+    if (limpo.includes("pituba")) return "Pituba";
+    if (limpo.includes("rio vermelho")) return "Rio Vermelho";
+    if (limpo.includes("itapua")) return "Itapuã";
+    if (limpo.includes("barra")) return "Barra";
+    return "Rio Vermelho";
+  }
+
+  async function tentarEnviar(payload, token) {
+    const resp = await fetch("/pedidos", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        ...(token ? { Authorization: "Bearer " + token } : {})
+      },
+      body: JSON.stringify(payload)
+    });
+    const data = await resp.json().catch(() => ({}));
+    return { resp, data };
+  }
+
+  async function interceptarEnvio(ev) {
+    const itensBase = coletarItens();
+    if (!itensBase.length) return;
+    ev.preventDefault();
+    ev.stopImmediatePropagation();
+
+    const token = localStorage.getItem("token") || localStorage.getItem("authToken") || "";
+    const nome = document.getElementById("nome")?.value || document.querySelector("input[placeholder*=Nome]")?.value || "Brenda";
+    const telefone = document.getElementById("telefone")?.value || document.querySelector("input[placeholder*=Telefone]")?.value || "";
+    const selects = Array.from(document.querySelectorAll("select"));
+    const bairroRaw = document.getElementById("bairro")?.value || selects[0]?.value || "";
+    const bairro = bairroValido(bairroRaw);
+    const endereco = document.getElementById("endereco")?.value || document.querySelector("textarea")?.value || "Rua Teste, 55";
+    const pagamento = document.getElementById("pagamento")?.value || selects[1]?.value || "Dinheiro";
+    const cupom = document.getElementById("cupom")?.value || document.querySelector("input[placeholder*=PRIMEIRA10]")?.value || "";
+
+    const maxVariacoes = Math.max(...itensBase.map((i) => i.aliases.length), 1);
+    let ultimoResultado = null;
+
+    for (let idx = 0; idx < maxVariacoes; idx++) {
+      const itens = itensBase.map((i) => {
+        const idTentativa = idx === 0 ? i.id : (i.aliases[idx] || i.aliases[0]);
+        return {
+          id: idTentativa,
+          produtoId: idTentativa,
+          pratoId: idTentativa,
+          slug: idTentativa,
+          nome: i.nome,
+          quantidade: i.quantidade,
+          qtd: i.quantidade
+        };
+      });
+
+      ultimoResultado = await tentarEnviar({
+        nome,
+        telefone,
+        bairro,
+        endereco,
+        pagamento,
+        formaPagamento: pagamento,
+        cupom,
+        itens
+      }, token);
+
+      if (ultimoResultado.resp.ok) {
+        alert("Pedido enviado com sucesso!");
+        return;
+      }
+
+      const msgErro = String(ultimoResultado.data?.erro || ultimoResultado.data?.message || "").toLowerCase();
+      if (!msgErro.includes("nao existe") && !msgErro.includes("não existe")) {
+        break;
+      }
+    }
+
+    alert(ultimoResultado?.data?.erro || ultimoResultado?.data?.message || "Falha ao enviar pedido");
+  }
+
+  function instalar() {
+    const btn = Array.from(document.querySelectorAll("button, input[type=submit]"))
+      .find((el) => /enviar pedido/i.test(el.textContent || el.value || ""));
+    if (btn && !btn.dataset.pedidoOk) {
+      btn.dataset.pedidoOk = "1";
+      btn.addEventListener("click", interceptarEnvio, true);
+    }
+    const form = btn?.closest("form") || document.querySelector("form");
+    if (form && !form.dataset.pedidoFormOk) {
+      form.dataset.pedidoFormOk = "1";
+      form.addEventListener("submit", interceptarEnvio, true);
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", instalar);
+  } else {
+    instalar();
+  }
+})();
+</script>
 </body>
 </html>

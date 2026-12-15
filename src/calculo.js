@@ -130,7 +130,7 @@ for (let c = 0; c < CENARIOS.length; c++) {
     // 7. VERIFICAÇÃO DAS REGRAS
 
     // Pedido mínimo sobre os itens, antes do desconto.
-    // Horário permitido: das 11h até antes das 22h.
+    // Horário permitido: das 09h até antes das 22h.
 
     if (taxa === 0) {
 
@@ -141,7 +141,7 @@ for (let c = 0; c < CENARIOS.length; c++) {
     } else if (horaH < "11:00" || horaH >= "22:00") {
 
         console.log(
-            "Recusado: pedidos só das 11h às 22h."
+            "Recusado: pedidos só das 09h às 22h."
         );
 
     } else if (subtotal < PEDIDO_MINIMO) {

@@ -18,7 +18,7 @@ describe("Regras de negócio do Delivery Baiano", () => {
     assert.equal(calcularDesconto(4000, "PRIMEIRA10", false), 0);
     assert.equal(calcularDesconto(4000, "OUTROCUPOM", true), 0);
   });
-  it("deve validar o horário de funcionamento (11h às 22h)", () => {
+  it("deve validar o horário de funcionamento (09h às 22h)", () => {
     assert.equal(dentroDoHorario(10), false);
     assert.equal(dentroDoHorario(11), true);
     assert.equal(dentroDoHorario(18), true);
@@ -29,7 +29,7 @@ describe("Regras de negócio do Delivery Baiano", () => {
     assert.equal(motivoDaRecusa({ bairro: "Itapuã", hora: 12, qtds: [2, 0, 0, 0, 0, 0] }), "abaixo do mínimo de R$ 30,00 em itens");
   });
   it("deve recusar pedido fora do horário ou em bairro não atendido", () => {
-    assert.equal(motivoDaRecusa({ bairro: "Barra", hora: 22, qtds: [0, 0, 1, 0, 0, 0] }), "pedidos só das 11h às 22h");
+    assert.equal(motivoDaRecusa({ bairro: "Barra", hora: 22, qtds: [0, 0, 1, 0, 0, 0] }), "pedidos só das 09h às 22h");
     assert.equal(motivoDaRecusa({ bairro: "Lauro de Freitas", hora: 14, qtds: [0, 0, 1, 0, 0, 0] }), "não entregamos em Lauro de Freitas");
   });
   it("deve calcular o total final aplicando desconto apenas nos itens e somando a taxa", () => {

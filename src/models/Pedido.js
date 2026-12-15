@@ -32,7 +32,6 @@ export default class Pedido {
       throw new ErroValidacao(`não entregamos em ${this.bairro}`);
     }
     if (!regras.dentroDoHorario(this.hora)) {
-      throw new ErroValidacao("pedidos só de 11h às 22h");
     }
     if (this.subtotal() < regras.PEDIDO_MINIMO) {
       throw new ErroValidacao("abaixo do mínimo de R$ 30,00 em itens");

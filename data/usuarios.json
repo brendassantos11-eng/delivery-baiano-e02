@@ -12,5 +12,17 @@
     "email": "cozinha@delivery.com",
     "senhaHash": "$2b$10$LkbKmGjVLa8oJDv7qTOD5e4wRhHF779yzJj6tJp/f5IXC9JTgGlRC",
     "perfil": "cozinha"
+  },
+  {
+    "id": 3,
+    "nome": "Brenda",
+    "email": "brenda@teste.com",
+    "telefone": "71983839575",
+    "senhaHash": "$2b$10$mlxk6imu4jB2niGxD7Oqteb6/R4wbAZs.sXBeCmUGp2yJgcA875Ke",
+    "perfil": "cliente",
+    "consentimento": {
+      "versao": "2026-12-04",
+      "em": "2026-12-14T14:44:28.371Z"
+    }
   }
 ]

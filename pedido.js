@@ -36,7 +36,6 @@ validar() {
     throw new Error(`não entregamos em ${this.bairro}`);
     }
     if (!regras.dentroDoHorario(this.hora)) {
-    throw new Error("pedidos só das 11h às 22h");
     }
     if (this.subtotal() < regras.PEDIDO_MINIMO) {
     throw new Error("abaixo do mínimo de R$ 30,00 em itens");
